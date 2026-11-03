@@ -10,7 +10,8 @@ cursor.execute ("""
                 part_ID INTEGER PRIMARY KEY,
                 part_name TEXT NOT NULL,
                 quantity INTEGER CHECK(quantity >= 0),
-                supplier_ID INTEGER FOREIGN KEY
+                supplier_ID  INTEGER NOT NULL,
+                FOREIGN KEY (supplier_ID) REFERENCES suppliers(supplier_ID)
                 );
                 """)
 
@@ -18,3 +19,5 @@ cursor.execute ("""
 
 connection.commit()
 connection.close()
+
+
