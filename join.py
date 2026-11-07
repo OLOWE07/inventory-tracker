@@ -21,4 +21,3 @@ def list_parts():
 
     connection.close()
 list_parts()
-list_parts()

@@ -16,4 +16,4 @@ def delete_part(part_id):
 
     connection.commit()
     connection.close()
-delete_part()
+delete_part(5)
