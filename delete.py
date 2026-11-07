@@ -1,16 +1,19 @@
 import sqlite3
 
-connection = sqlite3.connect("project1.db")
-cursor = connection.cursor()
+def delete_part(part_id):
 
-cursor.execute("PRAGMA foreign_keys = ON;")
+    connection = sqlite3.connect("project1.db")
+    cursor = connection.cursor()
 
-part_id = 4  # check this is the Sensors part before running
+    cursor.execute("PRAGMA foreign_keys = ON;")
 
-cursor.execute("SELECT * FROM parts WHERE part_ID = ?", (part_id,))
-print("About to delete:", cursor.fetchall())
+     
 
-cursor.execute("DELETE FROM parts WHERE part_ID = ?", (part_id,))
+    cursor.execute("SELECT * FROM parts WHERE part_ID = ?", (part_id,))
+    print("About to delete:", cursor.fetchall())
 
-connection.commit()
-connection.close()
+    cursor.execute("DELETE FROM parts WHERE part_ID = ?", (part_id,))
+
+    connection.commit()
+    connection.close()
+delete_part()
