@@ -54,14 +54,16 @@ def add_product(product: Products):
     products.append(product)
     return product
 
-    
 @app.put("/product")
 def update_product(id: int, product: Products):
     for i in range(len(products)):
         if products[i].id == id:
+            if product.id != id:
+                raise HTTPException(status_code=400, detail="id in URL and body must match")
             products[i] = product
             return "Product updated successfully"
-    raise HTTPException (status_code= 404, detail= "Product not found")
+    raise HTTPException(status_code=404, detail="Product not found")
+
 
 @app.delete("/product")
 def delete_product(id: int): 
