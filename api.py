@@ -2,6 +2,7 @@ from fastapi import FastAPI
 from menu import list_parts
 from model import Products
 from fastapi import HTTPException
+from menu import get_parts
 # app = FastAPI()
 # @app.get("/")
 
@@ -28,7 +29,7 @@ from fastapi import HTTPException
 
 app = FastAPI()
 @app.get("/")
-def Greet():
+def greet():
     return ("Welcome to Femidan Computers, nice to meet you")
 products = [
     Products(id=1, name="phone",description="budget price", price=699.99, quantity=30),
@@ -72,3 +73,15 @@ def delete_product(id: int):
             products.pop(i)
             return "Product Successfully deleted. "
     raise HTTPException (status_code= 404, detail= "Product not found")
+
+@app.get("/get_parts/{part_id}")
+def get_part(part_id: int):
+    
+    rows = get_parts(part_id)
+    if rows:
+        result = []
+        for row in rows: 
+            result.append({"supplier": row[0], "part": row[1], "quantity": row[2] })
+        return result
+    raise HTTPException(status_code=404 , detail="Part not found")
+    
