@@ -25,29 +25,26 @@ def list_parts():
     
     connection.close()
     return rows
-def get_parts(part_id):
-        
+def get_parts(part_id): 
     connection = sqlite3.connect(DB_NAME)
     cursor = connection.cursor()
-
+   
     cursor.execute("PRAGMA foreign_keys = ON;")
-
-
+   
+   
     cursor.execute("""
-                    SELECT suppliers.supplier_name, parts.part_name, parts.quantity
-                    FROM parts 
-                    JOIN suppliers ON parts.supplier_ID = suppliers.supplier_ID
-                    WHERE part_id = ?
-                    """,
-                   (part_id,)
-                   )
-    
-    rows = cursor.fetchall()
-    if rows:
-        print(rows)
-    else:
-        print("No information available")
+                       SELECT suppliers.supplier_name, parts.part_name, parts.quantity
+                       FROM parts 
+                       JOIN suppliers ON parts.supplier_ID = suppliers.supplier_ID
+                       WHERE part_id = ?
+                       """,
+                      (part_id,)
+                      )
+       
+    rows = cursor.fetchall() 
     connection.close()
+    
+    return rows
 
 def update_quantity(part_ID, new_quantity):
     connection = sqlite3.connect(DB_NAME)
@@ -138,14 +135,17 @@ def main():
         choice = input("Enter your choice: ")
         try:  
             if choice == "1":
-                list_parts()
+                #list_parts()
                 rows = list_parts()
                 for row in rows:
                     print("Mr/Mrs", row[0], "Supplied", row[1], "Quantity = ", row[2])
             elif choice == "2":
                 part_id = int(input("Choose a part ID: "))
-                #print("part_ID is ", part_id)
-                get_parts(part_id)
+                rows = get_parts(part_id)
+                if rows:
+                    print(rows)
+                else:
+                    print("No information available.")
             elif choice == "3":
                 quantity = int(input("Choose a quantity: "))
                 #4print("quantity is ", quantity)
