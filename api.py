@@ -3,6 +3,7 @@ from menu import list_parts
 from model import Products
 from fastapi import HTTPException
 from menu import get_parts
+from menu import list_parts
 # app = FastAPI()
 # @app.get("/")
 
@@ -84,4 +85,20 @@ def get_part(part_id: int):
             result.append({"supplier": row[0], "part": row[1], "quantity": row[2] })
         return result
     raise HTTPException(status_code=404 , detail="Part not found")
+
+@app.get("/parts")
+def get_all_parts():
+
+    parts = list_parts()
+    result = []
     
+    
+    for part in parts: 
+        result.append({"supplier": part[0], "part": part[1], "quantity": part[2] })
+    return result
+
+   
+    
+
+
+
