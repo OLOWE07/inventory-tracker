@@ -11,7 +11,7 @@ def list_parts():
 
 
     cursor.execute("""
-                    SELECT suppliers.supplier_name, parts.part_name, parts.quantity
+                    SELECT parts.part_ID, suppliers.supplier_name, parts.part_name, parts.quantity
                     FROM parts
                     JOIN suppliers ON parts.supplier_ID = suppliers.supplier_ID
                     """)
@@ -72,17 +72,15 @@ def low_stock(limit):
     cursor = connection.cursor()
 
     cursor.execute("""
-                    SELECT part_name, quantity, part_ID FROM parts WHERE quantity <= ?
+                    SELECT part_ID, quantity, part_name FROM parts WHERE quantity <= ?
                     """,
                     (limit, ))
-
+    
+   
     lim = cursor.fetchall()
-    if lim:
-        print(lim)
-    else:
-        print("No parts at or below that quantity.")
-
     connection.close()
+    return lim 
+    
 
 def add_part(part_name, quantity, supplier_ID):
         
@@ -138,7 +136,7 @@ def main():
                 #list_parts()
                 rows = list_parts()
                 for row in rows:
-                    print("Mr/Mrs", row[0], "Supplied", row[1], "Quantity = ", row[2])
+                    print("part_id ", row[0], "Mr/Mrs", row[1], "Supplied", row[2], "Quantity = ", row[3])
             elif choice == "2":
                 part_id = int(input("Choose a part ID: "))
                 rows = get_parts(part_id)
@@ -148,8 +146,12 @@ def main():
                     print("No information available.")
             elif choice == "3":
                 quantity = int(input("Choose a quantity: "))
-                #4print("quantity is ", quantity)
-                low_stock(quantity)
+                low_stock = low_stock(quantity)
+                
+                if low_stock:
+                    print(low_stock)
+                else:
+                    print("No available information .")
             elif choice == "4":
                 part_id = int(input("Enter the part_ID: "))
                 new_quantity = int(input("Enter the new quantity: "))
