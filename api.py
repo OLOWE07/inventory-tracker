@@ -4,6 +4,7 @@ from model import Products
 from fastapi import HTTPException
 from menu import get_parts
 from menu import list_parts
+from menu import low_stock
 # app = FastAPI()
 # @app.get("/")
 
@@ -94,10 +95,18 @@ def get_all_parts():
     
     
     for part in parts: 
-        result.append({"supplier": part[0], "part": part[1], "quantity": part[2] })
+        result.append({"part_id" : part[0], "supplier": part[1], "part": part[2], "quantity": part[3] })
     return result
 
-   
+@app.get("/parts/low")   
+def stock_low(limit: int): 
+    stock = low_stock(limit)
+    
+    result = []
+    for sto in stock: 
+        result.append({"part_id" : sto[0], "quantity": sto[1], "part": sto[2] })
+    return result
+
     
 
 
